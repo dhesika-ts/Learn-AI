@@ -29,3 +29,15 @@ Install the lesson dependencies and start the API from the repository root:
 - `GET /stream` is a Server-Sent Events stream that emits one message every 0.2 seconds.
 
 Product text must be a non-empty string of at most 500 characters. Invalid or missing text returns FastAPI/Pydantic's `422` validation response.
+
+## Day 03: Vector similarity search
+
+`day03/vector_search.py` creates 100,000 seeded random vectors with 128 dimensions and a query vector. It demonstrates vectorized dot-product similarity, cosine similarity, and Euclidean (L2) distance, then uses `np.argpartition()` to retrieve five candidates for each metric without fully sorting all 100,000 scores.
+
+Run it from the repository root with the project environment:
+
+```powershell
+.\.venv\Scripts\python.exe day03\vector_search.py
+```
+
+The script prints the shapes of the vectors, query, and score arrays. Raw dot product and raw L2 distance can rank vectors differently from cosine similarity because they are affected by vector magnitudes. After normalizing vectors to unit length, dot product is cosine similarity, and normalized L2 distance produces the same top-five candidates as cosine similarity. `np.argpartition()` does not sort those five candidates, so their printed order is not a ranking.
