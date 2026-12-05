@@ -1,0 +1,7 @@
+# Add generated and local-only files that should not enter the Docker build.
+# Examples:
+# __pycache__/
+# .pytest_cache/
+# .venv/
+# *.py[cod]
+# .env
