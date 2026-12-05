@@ -41,3 +41,31 @@ Run it from the repository root with the project environment:
 ```
 
 The script prints the shapes of the vectors, query, and score arrays. Raw dot product and raw L2 distance can rank vectors differently from cosine similarity because they are affected by vector magnitudes. After normalizing vectors to unit length, dot product is cosine similarity, and normalized L2 distance produces the same top-five candidates as cosine similarity. `np.argpartition()` does not sort those five candidates, so their printed order is not a ranking.
+
+## Day 04: Batch embedding API
+
+The Week 1 project scaffold is in `day04/embedding-batch-service/`. It is designed for a future embedding service, but currently uses a deterministic local stub rather than a real model.
+
+- `app/main.py`: FastAPI application with `GET /health` and `POST /embeddings`.
+- `app/schemas.py`: request and response models. The request currently accepts 1–20 text items.
+- `app/embedding.py`: asynchronous deterministic embedding stub.
+- `app/config.py`: concurrency and timeout settings.
+- `tests/` and `exercises/`: test and async-client exercise scaffolds.
+- `Dockerfile` and `.github/workflows/ci.yml`: implementation placeholders.
+
+Start the API from the repository root:
+
+```powershell
+Set-Location .\day04\embedding-batch-service
+..\..\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
+```
+
+Open `http://127.0.0.1:8000/docs` to try the endpoints. `GET /health` returns `{"status": "ok"}`. A `POST /embeddings` request has this shape:
+
+```json
+{
+  "texts": ["what is RAG?", "what is an embedding?"]
+}
+```
+
+The current endpoint yields one JSON object per text rather than a single JSON array. The stub waits one second for each text; the current endpoint processes the batch sequentially. Tests, Docker support, and CI still need to be implemented. GitHub only discovers workflow files under the repository-root `.github/workflows/`, so the nested CI placeholder must be moved there to run automatically.
