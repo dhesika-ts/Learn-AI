@@ -1,0 +1,15 @@
+# TODO: Turn this into a GitHub Actions workflow for Day 04.
+# GitHub only discovers workflows under the repository-root .github/workflows.
+# This nested location mirrors the requested standalone service structure.
+# Move this file to the repository-root .github/workflows when you want GitHub
+# Actions to run it in this repository.
+#
+# Suggested steps:
+# 1. Trigger on pushes and pull requests.
+# 2. Check out the repository.
+# 3. Set up the Python version used by the project.
+# 4. Install the project's declared dependencies.
+# 5. Run the service tests (for example:
+#        pytest day04/embedding-batch-service/tests).
+#
+# Keep secrets out of the workflow; Week 1 uses a local deterministic stub.

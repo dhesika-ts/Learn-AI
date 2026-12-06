@@ -68,4 +68,30 @@ Open `http://127.0.0.1:8000/docs` to try the endpoints. `GET /health` returns `{
 }
 ```
 
-The current endpoint yields one JSON object per text rather than a single JSON array. The stub waits one second for each text; the current endpoint processes the batch sequentially. Tests, Docker support, and CI still need to be implemented. GitHub only discovers workflow files under the repository-root `.github/workflows/`, so the nested CI placeholder must be moved there to run automatically.
+The endpoint returns one JSON array containing all results. The stub waits one second for each text, and the endpoint processes the batch sequentially. Day 04's Dockerfile and CI workflow are still placeholders. GitHub only discovers workflow files under the repository-root `.github/workflows/`, so the nested CI placeholder must be moved there to run automatically.
+
+## Day 05: Dockerizing the embedding API
+
+The Day 05 service in `day05/embedding-batch-service/` includes a Dockerfile and `requirements.txt`. The image installs the API dependencies, copies the `app/` package, and starts Uvicorn listening on port 8000. The async client runs on the host and reads the API's newline-delimited JSON response incrementally.
+
+Install and start Docker Desktop first. From the repository root, build the image and run a container:
+
+```powershell
+docker build -t day05-embedding-api .\day05\embedding-batch-service
+docker run --rm --name day05-api -p 8000:8000 day05-embedding-api
+```
+
+The build context is the Day 05 service folder, so Dockerfile `COPY` paths are relative to that folder. `-p 8000:8000` maps port 8000 on your computer to port 8000 in the container. While the container is running, open `http://localhost:8000/docs` to try the API or `http://localhost:8000/health` for the health check. Press `Ctrl+C` in the terminal running the container to stop it; `--rm` removes the stopped container.
+
+With the container running, use a second PowerShell terminal to run the client from the repository root:
+
+```powershell
+Set-Location .\day05\embedding-batch-service
+..\..\.venv\Scripts\python.exe -m exercises.async_client
+```
+
+The client prompts for comma-separated texts and prints each embedding as it arrives. Run the client tests from the same service directory with:
+
+```powershell
+..\..\.venv\Scripts\python.exe -m pytest tests\test_async_client.py -q
+```
