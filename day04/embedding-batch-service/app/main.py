@@ -5,6 +5,7 @@ import fastapi
 import httpx
 from .embedding import EmbeddingService
 from .schemas import EmbeddingRequest, EmbeddingResponse
+from fastapi.responses import StreamingResponse
 
 
 # TODO 1: Create the FastAPI application.
@@ -15,15 +16,16 @@ app= FastAPI(title="Batch Embedding API", version="0.1.0")
 def health_check():
     return {"status": "ok"}
 
-@app.post("/embeddings", response_model=list[EmbeddingResponse])
+@app.post("/embeddings")
 async def get_embeddings(request: EmbeddingRequest):
-    embedding_service = EmbeddingService(2)
-    for text in request.texts:
-        embedding = await embedding_service.embed_text(text)
-        response_item = EmbeddingResponse(text=text, values=embedding)
-        yield response_item
+    async def generate():
+        service = EmbeddingService(2)
+        for text in request.texts:
+            values = await service.embed_text(text)
+            item = EmbeddingResponse(text=text, values=values)
+            yield item.model_dump_json() + "\n"
 
-    
+    return StreamingResponse(generate(), media_type="application/x-ndjson")
 
 # TODO 3: Process every text through embedding.py and return the response schema.
 # TODO 4: Limit concurrent work with a semaphore configured in config.py.
