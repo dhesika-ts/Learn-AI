@@ -106,3 +106,13 @@ Install the exercise dependencies if needed, then run the module from the reposi
 .\.venv\Scripts\python.exe -m pip install scikit-learn matplotlib
 .\.venv\Scripts\python.exe -m day06.classification_exercise
 ```
+
+## Day 07: Classification metrics and threshold tuning
+
+`day07/classifier_thresholds.py` is a TODO scaffold for a simulated imbalanced ticket-classification exercise. Implement the classifier, precision, recall, accuracy, F1, confusion matrix, ROC AUC, average precision, and ROC/precision-recall plots. Compare thresholds 0.3, 0.5, and 0.7, then select the one with the lowest validation cost: false negatives × $5,000 (missed critical tickets) plus false positives × $200 (incorrectly escalated normal tickets). Keep the test split untouched until the threshold is selected.
+
+After completing the TODOs, run it from the repository root with scikit-learn and matplotlib installed:
+
+```powershell
+.\.venv\Scripts\python.exe -m day07.classifier_thresholds
+```
