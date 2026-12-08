@@ -95,3 +95,14 @@ The client prompts for comma-separated texts and prints each embedding as it arr
 ```powershell
 ..\..\.venv\Scripts\python.exe -m pytest tests\test_async_client.py -q
 ```
+
+## Day 06: Classification and model evaluation
+
+`day06/classification_exercise.py` uses scikit-learn's built-in breast cancer dataset to compare decision-tree depths, plot learning curves, and evaluate a final tree. It also calls `compare_regularization()` from `day06/regularization_exercise.py`. That function compares L1 and L2 logistic regression across several `C` values using a scaled pipeline and 5-fold cross-validation on the training split. It prints each setting's mean and standard deviation of accuracy; it does not evaluate the regularized models on the test set.
+
+Install the exercise dependencies if needed, then run the module from the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install scikit-learn matplotlib
+.\.venv\Scripts\python.exe -m day06.classification_exercise
+```
