@@ -116,3 +116,14 @@ After completing the TODOs, run it from the repository root with scikit-learn an
 ```powershell
 .\.venv\Scripts\python.exe -m day07.classifier_thresholds
 ```
+
+## Day 08: Linear and logistic regression
+
+`day08/regression_exercise.py` uses a reproducible two-feature dataset to compare linear and logistic regression, calculate sigmoid probabilities from logits, plot a decision boundary, calculate binary cross-entropy, take a logistic-regression gradient-descent step, and compare L1/L2 regularization across `C` values with cross-validation. The script runs each section in order and prints example results.
+
+Install the dependencies if needed, then run the exercise from the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install numpy scikit-learn matplotlib
+.\.venv\Scripts\python.exe -m day08.regression_exercise
+```
