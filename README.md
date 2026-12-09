@@ -127,3 +127,14 @@ Install the dependencies if needed, then run the exercise from the repository ro
 .\.venv\Scripts\python.exe -m pip install numpy scikit-learn matplotlib
 .\.venv\Scripts\python.exe -m day08.regression_exercise
 ```
+
+## Day 09: Decision trees, bagging, and boosting
+
+`day09/ensemble_exercise.py` is a step-by-step exercise scaffold using the built-in breast cancer dataset. It guides you through decision-tree complexity, random-forest bagging, gradient boosting and its `learning_rate`/`n_estimators`/tree-complexity settings, overfitting checks, and a comparison of Logistic Regression, Random Forest, Gradient Boosting, and LightGBM. Implement the TODOs in order; compare precision, recall, F1, training time, and prediction time on the same validation split, and reserve the test split for final evaluation.
+
+Install the dependencies if needed, then run the exercise from the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install scikit-learn lightgbm
+.\.venv\Scripts\python.exe -m day09.ensemble_exercise
+```
