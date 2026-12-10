@@ -138,3 +138,14 @@ Install the dependencies if needed, then run the exercise from the repository ro
 .\.venv\Scripts\python.exe -m pip install scikit-learn lightgbm
 .\.venv\Scripts\python.exe -m day09.ensemble_exercise
 ```
+
+## Day 10: Data leakage and feature selection
+
+`day10/feature_selection_leakage.py` is a TODO scaffold using scikit-learn's built-in breast cancer dataset. First, intentionally select features before splitting and record the resulting test accuracy to demonstrate how using test labels during feature selection contaminates evaluation. Then split the data first, put `SelectKBest` and Logistic Regression in a pipeline, fit on training data only, and compare the pipeline's test accuracy. The exercise comments also review preprocessing, target, temporal, duplicate-record, and feature-selection leakage, and why pipelines help prevent it. Leakage can make scores optimistic, but the leaked approach is not guaranteed to score higher on every split.
+
+Install scikit-learn if needed, then implement the TODOs and run from the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install scikit-learn
+.\.venv\Scripts\python.exe -m day10.feature_selection_leakage
+```
