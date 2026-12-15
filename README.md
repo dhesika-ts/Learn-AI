@@ -149,3 +149,9 @@ Install scikit-learn if needed, then implement the TODOs and run from the reposi
 .\.venv\Scripts\python.exe -m pip install scikit-learn
 .\.venv\Scripts\python.exe -m day10.feature_selection_leakage
 ```
+
+The step-by-step support-ticket classification project scaffold is in [`day11/ticket-intelligence/`](./day11/ticket-intelligence/README.md). Its scripts are intentionally TODO-only so you can implement the baseline, MLflow experiments, threshold selection, final evaluation, JSON prediction, and leakage demo in sequence.
+
+## Ticket intelligence: reproducible critical-ticket baseline
+
+The [`ticket-intelligence`](./ticket-intelligence/README.md) project builds a TF-IDF text classifier using supplied ticket-priority labels, MLflow experiment tracking, validation-only threshold selection, a held-out test evaluation, JSON prediction, and a deliberate leakage demonstration. It includes public dataset download instructions and cautions about label provenance.

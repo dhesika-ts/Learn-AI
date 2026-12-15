@@ -1,0 +1,10 @@
+mlruns/
+mlflow.db*
+.venv/
+__pycache__/
+*.py[cod]
+artifacts/*.joblib
+artifacts/*.json
+artifacts/*.csv
+artifacts/*.png
+!artifacts/.gitkeep
