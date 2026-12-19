@@ -150,8 +150,50 @@ Install scikit-learn if needed, then implement the TODOs and run from the reposi
 .\.venv\Scripts\python.exe -m day10.feature_selection_leakage
 ```
 
-The step-by-step support-ticket classification project scaffold is in [`day11/ticket-intelligence/`](./day11/ticket-intelligence/README.md). Its scripts are intentionally TODO-only so you can implement the baseline, MLflow experiments, threshold selection, final evaluation, JSON prediction, and leakage demo in sequence.
+## Day 11: Ticket intelligence with scikit-learn
 
-## Ticket intelligence: reproducible critical-ticket baseline
+The [`day11/ticket-intelligence/`](./day11/ticket-intelligence/README.md) project uses ticket descriptions and supplied priority labels to build TF-IDF classification baselines. It covers model comparison, MLflow tracking, validation-based threshold selection, held-out evaluation, JSON prediction, and a leakage demonstration. The README documents the dataset source, label limitations, and reproducibility details.
 
-The [`ticket-intelligence`](./ticket-intelligence/README.md) project builds a TF-IDF text classifier using supplied ticket-priority labels, MLflow experiment tracking, validation-only threshold selection, a held-out test evaluation, JSON prediction, and a deliberate leakage demonstration. It includes public dataset download instructions and cautions about label provenance.
+## Day 12: Neural network from scratch with NumPy
+
+[`day12/neural_network_exercise.py`](./day12/neural_network_exercise.py) implements a small binary-classification network without a deep-learning framework. It demonstrates weight initialization, ReLU and sigmoid activations, binary cross-entropy, forward propagation, backpropagation with the chain rule, and gradient-descent updates on a synthetic dataset.
+
+Run it from the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe day12\neural_network_exercise.py
+```
+
+## Day 13: PyTorch fundamentals
+
+The scripts in `day13/` introduce PyTorch tensors and autograd, custom `nn.Module` classes, and a small multilayer classifier. `pytorch_fundamentals.py` trains `StudentModel` with mini-batches, `BCEWithLogitsLoss`, and Adam, then checks accuracy on held-out synthetic examples. `Mynetwork.py` shows explicit linear layers and ReLU/sigmoid forward passes.
+
+Run the training example from the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe day13\pytorch_fundamentals.py
+```
+
+## Day 14: Regularization and early stopping
+
+[`day14/regularization_norm.py`](./day14/regularization_norm.py) builds a PyTorch classifier with a residual block, layer normalization, dropout, and AdamW weight decay. Its training loop compares training and validation loss, keeps the best validation checkpoint, and stops when validation loss no longer improves. The held-out split is used for early stopping in this exercise, so it should not also be treated as an untouched final test set.
+
+Run it from the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe day14\regularization_norm.py
+```
+
+## Day 15: PyTorch ticket intelligence
+
+The [`day15/ticket-intelligence/`](./day15/ticket-intelligence/README.md) project revisits the Day 11 ticket data with a two-layer PyTorch classifier. It compares SGD and AdamW, uses class-weighted cross-entropy, dropout, weight decay, gradient clipping, validation-loss early stopping, and reports accuracy, F1, and per-class classification metrics. A TF-IDF/logistic-regression scikit-learn baseline and MLflow tracking are included.
+
+From the repository root, install the Day 15 dependencies and run the training script:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r day15\ticket-intelligence\requirements.txt
+Set-Location .\day15\ticket-intelligence
+..\..\.venv\Scripts\python.exe -m src.train_model
+```
+
+The script saves the PyTorch checkpoint, TF-IDF vectorizer, and sklearn baseline under `day15/ticket-intelligence/artifacts/`; it prints the comparison and reports metrics to MLflow. Note: the current script uses test F1 to select between its PyTorch optimizer runs. Its test metrics are therefore not an untouched final estimate; select the optimizer using validation data before interpreting test performance as a final generalization score.
