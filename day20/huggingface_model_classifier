@@ -1,0 +1,272 @@
+import time
+from pathlib import Path
+
+# Data and machine-learning tools
+import numpy as np
+import pandas as pd
+import torch
+from datasets import Dataset
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import (
+    accuracy_score,
+    classification_report,
+    confusion_matrix,
+    f1_score,
+    precision_recall_fscore_support,
+    precision_score,
+    recall_score,
+)
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import Pipeline
+from transformers import (
+    AutoModelForSequenceClassification,
+    AutoTokenizer,
+    DataCollatorWithPadding,
+    Trainer,
+    TrainingArguments,
+    pipeline,
+)
+
+
+# Find the CSV file next to this Python file
+base_dir = Path(__file__).resolve().parent
+csv_path = base_dir / "support_ticket_text_labels_balanced.csv"
+
+# Read the data and keep only the text and label columns
+df = pd.read_csv(csv_path)
+df = df[["text", "label"]].dropna().copy()
+df["text"] = df["text"].astype(str)
+df["label"] = df["label"].astype(int)
+
+# Split 70% for training and 30% for validation and testing
+train_df, temp_df = train_test_split(
+    df,
+    test_size=0.30,
+    random_state=47,
+    stratify=df["label"],
+)
+
+# Split the remaining 30% equally into validation and test data
+val_df, test_df = train_test_split(
+    temp_df,
+    test_size=0.50,
+    random_state=47,
+    stratify=temp_df["label"],
+)
+
+# Load the pretrained DistilBERT model and tokenizer
+model_name = "distilbert-base-uncased"
+tokenizer = AutoTokenizer.from_pretrained(model_name)
+
+# Convert pandas dataframes into Hugging Face datasets
+train_dataset = Dataset.from_pandas(train_df.reset_index(drop=True))
+val_dataset = Dataset.from_pandas(val_df.reset_index(drop=True))
+test_dataset = Dataset.from_pandas(test_df.reset_index(drop=True))
+
+
+def tokenize_fn(batch):
+    # Convert each text into token IDs and stop at 128 tokens
+    return tokenizer(batch["text"], truncation=True, max_length=128)
+
+
+# Apply tokenization to all three datasets
+train_tokenized = train_dataset.map(tokenize_fn, batched=True)
+val_tokenized = val_dataset.map(tokenize_fn, batched=True)
+test_tokenized = test_dataset.map(tokenize_fn, batched=True)
+
+data_collator = DataCollatorWithPadding(tokenizer=tokenizer)
+
+# Create the classifier on top of DistilBERT
+model = AutoModelForSequenceClassification.from_pretrained(
+    model_name,
+    num_labels=2,
+    id2label={0: "Normal", 1: "Issue"},
+    label2id={"Normal": 0, "Issue": 1},
+)
+
+
+def compute_metrics(eval_pred):
+    # Convert model scores into 0 (Normal) or 1 (Issue)
+    logits, labels = eval_pred
+    predictions = np.argmax(logits, axis=1)
+    precision, recall, f1, _ = precision_recall_fscore_support(
+        labels,
+        predictions,
+        average="binary",
+        zero_division=0,
+    )
+    accuracy = accuracy_score(labels, predictions)
+    return {
+        "accuracy": accuracy,
+        "precision": precision,
+        "recall": recall,
+        "f1": f1,
+    }
+
+
+training_args = TrainingArguments(
+    # Training settings and where to save checkpoints
+    output_dir=str(base_dir / "distilbert_issue_classifier"),
+    num_train_epochs=3,
+    learning_rate=2e-5,
+    per_device_train_batch_size=8,
+    per_device_eval_batch_size=8,
+    weight_decay=0.01,
+    eval_strategy="epoch",
+    save_strategy="epoch",
+    logging_steps=20,
+    load_best_model_at_end=True,
+    metric_for_best_model="f1",
+    greater_is_better=True,
+    report_to="none",
+)
+
+trainer = Trainer(
+    # Connect the model, data, padding, and metrics
+    model=model,
+    args=training_args,
+    train_dataset=train_tokenized,
+    eval_dataset=val_tokenized,
+    data_collator=data_collator,
+    compute_metrics=compute_metrics,
+)
+
+trainer.train()
+
+# Evaluate the model on the unseen test data
+test_results = trainer.evaluate(test_tokenized)
+print(test_results)
+
+pred_output = trainer.predict(test_tokenized)
+predictions = np.argmax(pred_output.predictions, axis=-1)
+actual = pred_output.label_ids
+
+print(confusion_matrix(actual, predictions, labels=[0, 1]))
+print(
+    # Show detailed precision, recall, and F1 scores for each class
+    classification_report(
+        actual,
+        predictions,
+        target_names=["Normal", "Issue"],
+        zero_division=0,
+    )
+)
+
+baseline = Pipeline(
+    # Step 1: convert text to word and phrase features
+    # Step 2: train a Logistic Regression classifier
+    [
+        (
+            "tfidf",
+            TfidfVectorizer(
+                max_features=10000,
+                ngram_range=(1, 2),
+            ),
+        ),
+        (
+            "classifier",
+            LogisticRegression(
+                max_iter=1000,
+                random_state=47,
+            ),
+        ),
+    ]
+)
+
+baseline.fit(train_df["text"], train_df["label"])
+ # Predict test labels with the simpler baseline model
+baseline_predictions = baseline.predict(test_df["text"])
+
+# Store and print baseline evaluation metrics
+baseline_metrics = {
+    "accuracy": accuracy_score(test_df["label"], baseline_predictions),
+    "precision": precision_score(
+        test_df["label"],
+        baseline_predictions,
+        zero_division=0,
+    ),
+    "recall": recall_score(
+        test_df["label"],
+        baseline_predictions,
+        zero_division=0,
+    ),
+    "f1": f1_score(
+        test_df["label"],
+        baseline_predictions,
+        zero_division=0,
+    ),
+}
+print(baseline_metrics)
+
+test_texts = test_df["text"].tolist()
+
+# Warm up the baseline once before measuring speed
+baseline_times = []
+for text in test_texts[:10]:
+    baseline.predict([text])
+
+for text in test_texts:
+    # Measure how long one text prediction takes
+    start = time.perf_counter()
+    baseline.predict([text])
+    elapsed = time.perf_counter() - start
+    baseline_times.append(elapsed * 1000)
+
+print("baseline p50: ", np.percentile(baseline_times, 50))
+print("baseline p95: ", np.percentile(baseline_times, 95))
+
+# Switch the Transformer to evaluation mode
+model.eval()
+device = next(model.parameters()).device
+transformer_times = []
+
+# Warm up the Transformer before measuring speed
+for text in test_texts[:10]:
+    inputs = tokenizer(
+        text,
+        return_tensors="pt",
+        truncation=True,
+        max_length=128,
+    )
+    inputs = {key: value.to(device) for key, value in inputs.items()}
+    with torch.inference_mode():
+        model(**inputs)
+
+if device.type == "cuda":
+    torch.cuda.synchronize()
+
+for text in test_texts:
+    # Measure one Transformer prediction in milliseconds
+    start = time.perf_counter()
+    inputs = tokenizer(
+        text,
+        return_tensors="pt",
+        truncation=True,
+        max_length=128,
+    )
+    inputs = {key: value.to(device) for key, value in inputs.items()}
+    with torch.inference_mode():
+        model(**inputs)
+    if device.type == "cuda":
+        torch.cuda.synchronize()
+    elapsed = time.perf_counter() - start
+    transformer_times.append(elapsed * 1000)
+
+print("DistilBERT p50: ", np.percentile(transformer_times, 50))
+print("DistilBERT p95: ", np.percentile(transformer_times, 95))
+
+# Save the trained model and tokenizer for later use
+final_model_dir = base_dir / "final_distilbert_model"
+trainer.save_model(str(final_model_dir))
+tokenizer.save_pretrained(str(final_model_dir))
+
+classifier = pipeline(
+    # Load the saved model as a ready-to-use text classifier
+    "text-classification",
+    model=str(final_model_dir),
+    tokenizer=str(final_model_dir),
+)
+
+result = classifier("Application failed to connect to the database")
+print(result)
