@@ -264,3 +264,33 @@ Install the required packages and run from the repository root:
 ```
 
 The script downloads `distilbert-base-uncased` the first time it runs. It saves training output under `day20/distilbert_issue_classifier/` and the final model under `day20/final_distilbert_model/`. Training can take substantial time and will use a CUDA GPU automatically when PyTorch detects one.
+
+## Day 21: Semantic search
+
+[`day21/semantic_search.py`](./day21/semantic_search.py) encodes example support incidents and a query with `sentence-transformers/all-MiniLM-L6-v2`, then ranks the incidents by cosine similarity. It prints the five closest matches with their similarity scores.
+
+Install the package and run from the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install sentence-transformers
+.\.venv\Scripts\python.exe day21\semantic_search.py
+```
+
+The first run downloads the model from Hugging Face. Similarity is semantic relevance, not a classification confidence or a calibrated probability.
+
+## Day 22: Ticket Intelligence API, Docker, and MLflow
+
+[`day22/ticket-intelligence/`](./day22/ticket-intelligence/README.md) packages the Day 15 ticket-priority task as a trainable scikit-learn classifier and FastAPI service. It groups the supplied `Critical` priority as the positive label and `High`, `Medium`, and `Low` as `Non-Critical`. `POST /predict` returns the label, predicted-class confidence, model name, and inference latency.
+
+From the repository root, install the Day 22 requirements, train the model, and start the API:
+
+```powershell
+Set-Location .\day22\ticket-intelligence
+..\..\.venv\Scripts\python.exe -m pip install -r requirements.txt
+..\..\.venv\Scripts\python.exe -m src.train
+..\..\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
+```
+
+Open `http://127.0.0.1:8000/docs` to try the endpoint. MLflow tracks model name, hyperparameters, held-out accuracy/F1, fit duration, and p50/p95 inference latency. The project README covers the MLflow UI and API request examples.
+
+To start the API and MLflow server in Docker, install Docker Desktop and run `docker compose up --build` from `day22/ticket-intelligence/`. The API is available on port 8000 and MLflow on port 5000. Training and evaluation use a stratified held-out test split; the single model's test metrics are reported but are not used to select hyperparameters.
