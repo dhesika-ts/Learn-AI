@@ -1,0 +1,101 @@
+text,label
+Mobile push reminders stopped firing altogether following the latest app update.,1
+Password reset emails expire instantly before anyone can click the link.,1
+Monthly billing export generates an empty spreadsheet containing only headers.,1
+Purchase requisition form validates budget codes before routing for approval.,0
+Feedback survey stores multi-line responses properly and redirects to the home screen.,0
+Automated archive task moved closed tickets into cold storage as configured.,0
+Filtered audit log exports include every selected column and timestamp.,0
+Issued refunds remain stuck in pending status past the settlement window.,1
+Connection pool handles concurrent requests smoothly without hitting configured limits.,0
+Single sign-on redirects me straight into the workspace after entering my credentials.,0
+Real-time monitoring tiles display live queue metrics as expected.,0
+ACH bank transfer confirmation matches the invoice amount in the ledger.,0
+Audit log download drops timestamps for events recorded after midnight.,1
+Mobile push reminders arrive on schedule for upcoming calendar deadlines.,0
+Search bar takes over ten seconds to suggest matching client names.,1
+REST endpoint returns the expected JSON payload for customer lookup queries.,0
+Updating department details throws a blank screen instead of saving changes.,1
+Duplicate subscription charges appeared on several customer statements this morning.,1
+Attached PDF invoices upload completely and display previews in the document library.,0
+Slack alerts fire promptly whenever a high-priority milestone changes status.,0
+Inventory lookup API returns truncated JSON payloads missing SKU quantities.,1
+"Thumbnail queue stopped draining yesterday, leaving new uploads without previews.",1
+Contact phone number update saves properly and reflects in account preferences.,0
+Memory footprint remains steady throughout long editing sessions in the web app.,0
+Summary KPI tiles show NaN values instead of calculated conversion rates.,1
+Image assets render at full resolution immediately after uploading to the gallery.,0
+Search autocomplete responds instantaneously even while filtering large directories.,0
+European edge node stopped answering health checks early this afternoon.,1
+Nightly analytical queries finish well before the morning reporting deadline.,0
+PDF summary cuts off the rightmost table columns past the page margin.,1
+Indexed search lookups retrieve historical order records in milliseconds.,0
+Scheduled maintenance window wrapped up early and traffic resumed normally.,0
+Offline mobile edits vanish instead of uploading once Wi-Fi reconnects.,1
+Refund adjustment posted back to the customer account within the expected window.,0
+Vendor onboarding form clears every field when a validation rule triggers.,1
+Webhook listener acknowledges incoming events with standard confirmation headers.,0
+Analytics dashboard stays stuck on a spinning loader after refreshing the page.,1
+Profile avatars upload as blank white squares instead of the selected image.,1
+Mobile app syncs offline field notes cleanly once connectivity resumes.,0
+Executive overview charts populate with current quarter figures right after login.,0
+Failover drill shifted traffic to the secondary zone with zero dropped sessions.,0
+CRM contacts mirror the latest updates from the marketing platform automatically.,0
+OAuth token refresh completes silently and keeps the mobile integration connected.,0
+Multi-line comments get truncated mid-sentence after saving the feedback survey.,1
+Subscription renewal charged the card on file and issued a receipt.,0
+Custom widget layout persists correctly whenever I reopen the analytics view.,0
+Assignment alerts arrive six hours after tickets are already closed.,1
+New display photo appears across team channels shortly after saving changes.,0
+PDF uploads freeze halfway through the progress bar and never finish.,1
+Bulk spreadsheet import finishes cleanly and parses every column accurately.,0
+Updating the default time zone immediately adjusts displayed meeting times.,0
+Session stays active across browser tabs without forcing repeated sign-ins.,0
+Filter dropdowns refresh regional sales widgets smoothly without screen flicker.,0
+Batch thumbnail generator processed all queued media assets ahead of schedule.,0
+Read replica stays in lockstep with the primary cluster during peak traffic.,0
+Checkout page freezes on the processing spinner after submitting card details.,1
+GraphQL client receives complete inventory counts within the usual response window.,0
+Large CSV imports silently skip the final few hundred rows without warning.,1
+Product catalog changes propagate across all storefront regions within minutes.,0
+Automated archive job skipped closed accounts from the previous fiscal quarter.,1
+Token refresh endpoint rejects active refresh keys and forces manual reauthorization.,1
+Public status page lags behind the active degradation in the billing service.,1
+Partner webhook endpoint keeps timing out after waiting thirty seconds for a reply.,1
+Vendor onboarding form accepts all required attachments and confirms receipt.,0
+"Multi-factor prompt never arrives, leaving staff locked out of the portal.",1
+Regional revenue charts display yesterday's figures even though live data exists.,1
+All regional edge nodes remain reachable with steady latency throughout the day.,0
+Switching between workspace tabs wipes out the custom filter selections.,1
+Order history lookup returns duplicate rows after the latest schema migration.,1
+Customer portal went unreachable right after the morning deployment finished.,1
+Promo code field ignores valid discounts and bills the full amount.,1
+Page transitions stay crisp and responsive on both desktop and mobile browsers.,0
+Reporting queries stall indefinitely whenever multiple users filter by date range.,1
+Public status page shows green indicators across every core platform component.,0
+Secondary failover region refuses incoming traffic during the regional outage.,1
+Rate limiter blocks legitimate internal services far below the documented quota.,1
+Time zone preferences reset to UTC every time the browser restarts.,1
+Email digest summarizes unread comments neatly every evening at five.,0
+Clicking submit on the expense form sends multiple identical approval requests.,1
+Read replica lags several hours behind the primary database during normal load.,1
+Downloaded archive bundles appear corrupted and refuse to extract on desktop.,1
+CRM contact edits overwrite newer records synced from the billing portal.,1
+Overnight cleanup routine cleared temporary cache files without leaving stale entries.,0
+Checkout flow validates promo codes and calculates regional tax accurately.,0
+Two-factor verification codes arrive promptly and allow access to the admin portal.,0
+Single sign-on handoff drops the session token before the workspace opens.,1
+Monthly billing summary renders cleanly as a printable PDF document.,0
+Password reset link opened the setup screen and let me choose a new passphrase.,0
+Pivot table generator aggregates regional totals accurately for the finance team.,0
+Nightly cleanup worker crashed midway and left orphaned temporary files behind.,1
+Browser tab consumes gigabytes of RAM after staying open for an hour.,1
+Saving a new notification email reverts back to the old address on reload.,1
+Storefront inventory counts stay out of sync with the warehouse feed.,1
+Evening email digests are being delivered twice to every subscribed manager.,1
+Scheduled weekly CSV export arrives in the shared folder every Monday morning.,0
+Connection pool exhausts available slots every morning and drops incoming transactions.,1
+Scheduled Monday CSV digest never showed up in the shared drive.,1
+Archive download delivers the full zip package with intact checksums.,0
+Scrolling through long invoice tables causes severe frame drops and stuttering.,1
+Entering valid corporate credentials loops back to the sign-in screen endlessly.,1
