@@ -197,3 +197,70 @@ Set-Location .\day15\ticket-intelligence
 ```
 
 The script saves the PyTorch checkpoint, TF-IDF vectorizer, and sklearn baseline under `day15/ticket-intelligence/artifacts/`; it prints the comparison and reports metrics to MLflow. Note: the current script uses test F1 to select between its PyTorch optimizer runs. Its test metrics are therefore not an untouched final estimate; select the optimizer using validation data before interpreting test performance as a final generalization score.
+
+## Day 16: Tokenization and embeddings
+
+`day16/tokenizer.py` demonstrates subword tokenization with a Hugging Face `bert-base-uncased` tokenizer, including token strings, token IDs, character counts, and token counts. It also shows how to create and query a PyTorch embedding table.
+
+Install the dependencies and run the example from the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install torch transformers
+.\.venv\Scripts\python.exe day16\tokenizer.py
+```
+
+## Day 17: Scaled dot-product attention
+
+`day17/Attention.py` constructs a small query, key, and value example, scales dot-product scores, applies softmax, validates attention-weight row sums, and multiplies the weights by the value vectors. The example prints the score, weight, and output shapes.
+
+Run it with PyTorch installed:
+
+```powershell
+.\.venv\Scripts\python.exe day17\Attention.py
+```
+
+## Day 18: Multi-head and causal attention
+
+`day18/multi-head-casual-attention.py` uses `torch.nn.MultiheadAttention` with a causal mask and multiple attention heads. `day18/transformers.py` demonstrates independent query, key, and value projections, position embeddings, causal masking, and softmax attention weights.
+
+Run both examples from the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe day18\multi-head-casual-attention.py
+.\.venv\Scripts\python.exe day18\transformers.py
+```
+
+## Day 19: Transformer text generation
+
+`day19/greedy_top-p_top-k.py` compares greedy decoding, top-k sampling, and top-p sampling with a Hugging Face `distilgpt2` text-generation pipeline. `day19/mini_tranformer.py` implements a small Transformer block with causal multi-head attention, residual connections, layer normalization, and a feed-forward network. `day19/transformer_arch.py` loads masked-Language, causal-Language, and sequence-to-sequence model architectures and reports their configuration and parameter counts.
+
+Install the model dependencies and run the examples:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install torch transformers
+.\.venv\Scripts\python.exe day19\greedy_top-p_top-k.py
+.\.venv\Scripts\python.exe day19\mini_tranformer.py
+.\.venv\Scripts\python.exe day19\transformer_arch.py
+```
+
+The generation and architecture scripts download pretrained models from Hugging Face on the first run, so network access and Hugging Face model licensing/terms may apply.
+
+## Day 20: Hugging Face ticket classifier
+
+`day20/huggingface_model_classifier` fine-tunes `distilbert-base-uncased` for binary support-ticket classification using `support_ticket_text_labels_balanced.csv`. It:
+
+- splits the data into reproducible train, validation, and test sets;
+- tokenizes text and trains with Hugging Face `Trainer`;
+- reports held-out accuracy, precision, recall, F1, confusion matrix, and classification report;
+- compares the Transformer with a TF-IDF plus Logistic Regression baseline;
+- benchmarks p50/p95 prediction latency for both approaches; and
+- saves and loads the final text classifier for inference.
+
+Install the required packages and run from the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install pandas numpy scikit-learn torch transformers datasets
+.\.venv\Scripts\python.exe day20\huggingface_model_classifier
+```
+
+The script downloads `distilbert-base-uncased` the first time it runs. It saves training output under `day20/distilbert_issue_classifier/` and the final model under `day20/final_distilbert_model/`. Training can take substantial time and will use a CUDA GPU automatically when PyTorch detects one.
